@@ -9,6 +9,13 @@
 **Literature:**
 [The anomaly of the char type in c](https://abstractexpr.com/2023/04/30/the-anomaly-of-the-char-type-in-c/)
 
-
-
 # Learnings and notes - more detailed
+
+
+# Collection of open questions:
+
+* In term of bytes and bits: How is a pointer set up in memory?
+* How do pointers of type signed char differ from those of type unsigned char?
+* What happens when a void pointer gets casted in an unsigned char pointer
+  or signed char pointer?
+* What about pointers of type int or pointers to a struct?
