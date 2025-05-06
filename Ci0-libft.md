@@ -21,3 +21,6 @@
 * What happens when a void pointer gets casted in an unsigned char pointer
   or signed char pointer?
 * What about pointers of type int or pointers to a struct?
+* `ft_strlcpy`: 
+  * Will the original strlcat produce an empty string if size == 1?
+  * What if size == 0? Will strlcat then leave dest unchanged?
