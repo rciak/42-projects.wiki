@@ -1,5 +1,22 @@
 # Learnings and notes - short
 
+## A very good article
+
+In the Joel Spolsky's 
+[Article](https://www.joelonsoftware.com/2001/12/11/back-to-basics/)
+many interesting topics are mentioned, e.g.
+
+* Strlcat and other string catenation implementations 
+  are ****Shlemiel the Painter**'s algorithms and can hence be slow.
+  [Details]()
+* Why letting **malloc reserving byteblocks** of size
+
+  ```math
+    2^l \quad \text{where } l \in \mathbb{N},
+  ```
+
+  might be a good idea.
+
 ## Signed vs unsigned variables
 
 * `int` is always signed
@@ -9,9 +26,34 @@
 **Literature:**
 [The anomaly of the char type in c][char_anaomaly]
 
+
 [char_anaomaly]: https://abstractexpr.com/2023/04/30/the-anomaly-of-the-char-type-in-c/
 
 # Learnings and notes - more detailed
+
+
+## Spolsky: Back to Basics
+In the Joel Spolsky's 
+[Article](https://www.joelonsoftware.com/2001/12/11/back-to-basics/)
+many interesting topics are mentioned, e.g.
+
+* Strlcat and other string catenation implementations 
+  are ****Shlemiel the Painter**'s algorithms and can hence be slow, 
+  roughly speeking something like
+
+  ```math
+    \mathcal{O}(n^2)
+  ```
+  time complexity, if `n` times another string of length `n` is attached.
+
+* Why letting **malloc reserving byteblocks** of size
+
+  ```math
+    2^l \quad \text{where } l \in \mathbb{N},
+  ```
+
+  might be a good idea.
+
 
 
 # Collection of open questions:
