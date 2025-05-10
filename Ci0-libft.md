@@ -4,18 +4,13 @@
 
 In the Joel Spolsky's 
 [Article](https://www.joelonsoftware.com/2001/12/11/back-to-basics/)
-many interesting topics are mentioned, e.g.
+many interesting topics are mentioned.
+[Details.](https://github.com/rciak/42-projects/wiki/Ci0-libft#polsky-back-to-basics)
 
 * Strlcat and other string catenation implementations 
   are ****Shlemiel the Painter**'s algorithms and can hence be slow.
-  [Details]()
-* Why letting **malloc reserving byteblocks** of size
-
-  ```math
-    2^l \quad \text{where } l \in \mathbb{N},
-  ```
-
-  might be a good idea.
+  
+* Insights to **malloc** and why allocating in powers of `2` is interesting.
 
 ## Signed vs unsigned variables
 
@@ -26,13 +21,12 @@ many interesting topics are mentioned, e.g.
 **Literature:**
 [The anomaly of the char type in c][char_anaomaly]
 
-
 [char_anaomaly]: https://abstractexpr.com/2023/04/30/the-anomaly-of-the-char-type-in-c/
 
 # Learnings and notes - more detailed
 
-
 ## Spolsky: Back to Basics
+
 In the Joel Spolsky's 
 [Article](https://www.joelonsoftware.com/2001/12/11/back-to-basics/)
 many interesting topics are mentioned, e.g.
