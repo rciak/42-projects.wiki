@@ -60,3 +60,4 @@ many interesting topics are mentioned, e.g.
 * `ft_strlcpy`: 
   * Will the original strlcat produce an empty string if size == 1?
   * What if size == 0? Will strlcat then leave dest unchanged?
+* What does it mean that memory is *aligned*, cf. manpage of calloc?
