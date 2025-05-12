@@ -27,7 +27,7 @@ many interesting topics are mentioned.
 
 ## Spolsky: Back to Basics
 
-In the Joel Spolsky's 
+In the Joel Spolsky's
 [Article](https://www.joelonsoftware.com/2001/12/11/back-to-basics/)
 many interesting topics are mentioned, e.g.
 
@@ -38,6 +38,7 @@ many interesting topics are mentioned, e.g.
   ```math
     \mathcal{O}(n^2)
   ```
+
   time complexity, if `n` times another string of length `n` is attached.
 
 * Why letting **malloc reserving byteblocks** of size
@@ -57,7 +58,7 @@ many interesting topics are mentioned, e.g.
 * What happens when a void pointer gets casted in an unsigned char pointer
   or signed char pointer?
 * What about pointers of type int or pointers to a struct?
-* `ft_strlcpy`: 
+* `ft_strlcpy`:
   * Will the original strlcat produce an empty string if size == 1?
   * What if size == 0? Will strlcat then leave dest unchanged?
 * What does it mean that memory is *aligned*, cf. manpage of calloc?
