@@ -1,5 +1,16 @@
 # Learnings and notes - short
 
+## C stuff
+
+* The C Standart does not seem to specify whether strings (including their
+  nullterminator) can be larger than `SIZE_MAX` bytes, cf. a
+  [conversation](https://groups.google.com/g/comp.std.c/c/NewGPYEXSCE).
+* General it seems that at least in practice it is assumed that more
+  `SIZE_MAX` bytes for a string (or other objects) are not feasible.
+
+* C strings (including their nullterminator) can be assumed to consist
+  of at most `SIZE_MAX` bytes, cf.
+
 ## A very good article
 
 In the Joel Spolsky's 
