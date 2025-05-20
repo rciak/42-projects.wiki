@@ -2,14 +2,16 @@
 
 ## C stuff
 
-* The C Standart does not seem to specify whether strings (including their
+1. The C Standart does not seem to specify whether strings (including their
   nullterminator) can be larger than `SIZE_MAX` bytes, cf. a
   [conversation](https://groups.google.com/g/comp.std.c/c/NewGPYEXSCE).
-* General it seems that at least in practice it is assumed that more
+2. General it seems that at least in practice it is assumed that more
   `SIZE_MAX` bytes for a string (or other objects) are not feasible.
 
-* C strings (including their nullterminator) can be assumed to consist
-  of at most `SIZE_MAX` bytes, cf.
+3. The modulo operation `%` in C follows the *symmetric variant* (going along
+  with *truncated division*). Another common approach goes along with
+  *floored division*. Cf.
+  [wikipedia][wiki_modulo] and see also some details below.
 
 ## A very good article
 
@@ -19,7 +21,7 @@ many interesting topics are mentioned.
 [Details.](https://github.com/rciak/42-projects/wiki/Ci0-libft#polsky-back-to-basics)
 
 * Strlcat and other string catenation implementations 
-  are ****Shlemiel the Painter**'s algorithms and can hence be slow.
+  are **Shlemiel the Painter**'s algorithms and can hence be slow.
   
 * Insights to **malloc** and why allocating in powers of `2` is interesting.
 
@@ -36,6 +38,73 @@ many interesting topics are mentioned.
 
 # Learnings and notes - more detailed
 
+1. No additional details.
+2. No additional details.
+3. **Modulo operator `%`**: Given numbers $a \in \Z$ and
+   $n \in \Z \setminus \{0\}$ there are (in the interesting case $|n| \geq 2)
+   exactly two possible ways of writing $a$ in the form
+
+    ```math
+    a = q n + r 
+    ```
+
+    with $q, r \in \Z$ and $|r| < |n|$. There is exactly one possible choice
+    $r = r_+ \in \{0, 1, 2, \ldots, n-1\}$. Whereas the second
+    possibility consists in choosing $r = r_- \in \{-(n-1), \ldots, -1, 0\}$.
+
+    Instead of choosing between these alternatives individually for each pair
+    $(a, m)$, it is common to choose $r$ such that its sign relates to the sign
+    of either $a$ or $m$.
+    C.f. [wikipedia][wiki_modulo] for the following common variants of
+    defining $\operatorname{mod}\colon\Z \times (\Z\setminus\{0\}) \to \Z$.
+
+
+    * *symmetric variant:* Fractional digits of $\tfrac an$ are just truncated,
+      i.e. we have a rounding towards $0$. In other words
+
+        ```math
+        q := \operatorname{trunc}(\tfrac an) \quad \leadsto \quad
+        \underbrace{r}_{=: a \bmod n} = a - \operatorname{trunc}(\tfrac an) n\,.
+        ```
+
+      In this approach the identities
+
+      ```math
+      \begin{align}
+          a  \bmod (-n) &=   a \bmod n   \nonumber\\
+        (-a) \bmod   n  &= -(a \bmod n)  \nonumber
+      \end{align}
+      ```
+
+      holds true for all $a \in \Z$ and all $n \in (\Z \setminus \{0\})\,$.
+      In particular $a$ and $a \bmod n$ have the same sign for this way
+      of defining $\operatorname{mod}\colon\Z \times (\Z\setminus\{0\}) \to \Z$.
+
+    * Another common approach 
+      (used in quite a bunch of other programming languages)
+      follows *Donald Knuth* via *flooring* the division, i.e. rounding it
+      towards $-\infty$.
+
+      ```math
+       q := \lfloor \tfrac an \rfloor \quad \leadsto \quad
+       \underbrace{r}_{=:a \bmod  n}={} a - \lfloor \tfrac an \rfloor n\,.
+      ```
+
+      The implications
+      ```math
+      \begin{align}
+        n > 0 &\implies a \bmod n \in \{0, 1, \ldots, n -1\}\,,     \nonumber\\
+        n < 0 &\implies a \bmod n \in \{0, -1, \ldots, -(n -1)\}\,, \nonumber\\
+      \end{align}
+      ```
+
+      hold true for all $a \in \Z$ and all $n \in (\Z \setminus \{0\})\,$.
+      In particular $n$ and $a \bmod n$ have the same sign for that way
+      of defining $\operatorname{mod}\colon\Z \times (\Z\setminus\{0\}) \to \Z$.
+
+  [wiki_modulo]:
+  https://en.wikipedia.org/w/index.php?title=Modulo&oldid=1286945142
+
 ## Spolsky: Back to Basics
 
 In the Joel Spolsky's
@@ -43,7 +112,7 @@ In the Joel Spolsky's
 many interesting topics are mentioned, e.g.
 
 * Strlcat and other string catenation implementations 
-  are ****Shlemiel the Painter**'s algorithms and can hence be slow, 
+  are **Shlemiel the Painter**'s algorithms and can hence be slow, 
   roughly speeking something like
 
   ```math
