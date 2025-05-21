@@ -58,7 +58,6 @@ many interesting topics are mentioned.
     C.f. [wikipedia][wiki_modulo] for the following common variants of
     defining $\operatorname{mod}\colon\Z \times (\Z\setminus\{0\}) \to \Z$.
 
-
     * *symmetric variant:* Fractional digits of $\tfrac an$ are just truncated,
       i.e. we have a rounding towards $0$. In other words
 
@@ -91,6 +90,7 @@ many interesting topics are mentioned.
       ```
 
       The implications
+
       ```math
       \begin{align}
         n > 0 &\implies a \bmod n \in \{0, 1, \ldots, n -1\}\,,     \nonumber\\
@@ -111,8 +111,8 @@ In the Joel Spolsky's
 [Article](https://www.joelonsoftware.com/2001/12/11/back-to-basics/)
 many interesting topics are mentioned, e.g.
 
-* Strlcat and other string catenation implementations 
-  are **Shlemiel the Painter**'s algorithms and can hence be slow, 
+* Strlcat and other string catenation implementations
+  are **Shlemiel the Painter**'s algorithms and can hence be slow,
   roughly speeking something like
 
   ```math
@@ -128,8 +128,6 @@ many interesting topics are mentioned, e.g.
   ```
 
   might be a good idea.
-
-
 
 # Collection of open questions:
 
