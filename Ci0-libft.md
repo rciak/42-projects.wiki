@@ -41,7 +41,7 @@ many interesting topics are mentioned.
 1. No additional details.
 2. No additional details.
 3. **Modulo operator `%`**: Given numbers $a \in \Z$ and
-   $n \in \Z \setminus \{0\}$ there are (in the interesting case $|n| \geq 2)
+   $n \in \Z \setminus \{0\}$ there are (in the interesting case $|n| \geq 2$)
    exactly two possible ways of writing $a$ in the form
 
     ```math
