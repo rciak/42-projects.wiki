@@ -5,6 +5,11 @@
 1. The C Standart does not seem to specify whether strings (including their
   nullterminator) can be larger than `SIZE_MAX` bytes, cf. a
   [conversation](https://groups.google.com/g/comp.std.c/c/NewGPYEXSCE).
+  But assuming a **regular C string**, i.e. having a *size* between
+  1 byte (only nullterminator) and `SIZE_MAX` bytes, it's *length*
+  is between 0 bytes and `SIZE_MAX - 1` bytes,
+  since the nullterminator is not counted.  
+  Short: *length* = *size* - 1.
 2. General it seems that at least in practice it is assumed that more
   `SIZE_MAX` bytes for a string (or other objects) are not feasible.
 
