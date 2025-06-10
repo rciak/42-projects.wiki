@@ -134,7 +134,7 @@ many interesting topics are mentioned, e.g.
 
   might be a good idea.
 
-# Collection of open questions:
+# Collection of open questions
 
 * In term of bytes and bits: How is a pointer set up in memory?
 * How do pointers of type signed char differ from those of type unsigned char?
