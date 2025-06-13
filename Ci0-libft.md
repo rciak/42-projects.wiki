@@ -13,10 +13,16 @@
 2. General it seems that at least in practice it is assumed that more
   `SIZE_MAX` bytes for a string (or other objects) are not feasible.
 
-3. The modulo operation `%` in C follows the *symmetric variant* (going along
+3. The **modulo operation** `%` in C follows the *symmetric variant* (going along
   with *truncated division*). Another common approach goes along with
   *floored division*. Cf.
   [wikipedia][wiki_modulo] and see also some details below.
+
+4. **Casting** As a special case of the C99 Standard, casting an `int` to an
+  `unsigned int` is always defined. But casting an `unsigned int ui;` to an
+  `int` is guaranteed to work only if the `ui <= INT_MAX` holds true, cf.
+  also the details below.  
+  (*Remark*: This is noticed during the ft_printf project)
 
 ## A very good article
 
@@ -109,6 +115,25 @@ many interesting topics are mentioned.
 
   [wiki_modulo]:
   https://en.wikipedia.org/w/index.php?title=Modulo&oldid=1286945142
+
+4. **Casting** As a special case of the C99 Standard, casting an `int` to an
+  `unsigned int` is always defined. But casting an `unsigned int ui;` to an
+  `int` is guaranteed to work only if the `ui <= INT_MAX` holds true, cf. the
+  following extract from `WG14/N1256 Committee Draft — Septermber 7, 2007`
+  of `ISO/IEC 9899:TC3`.
+  
+    ```text
+    6.3.1.3 Signed and unsigned integers
+    When a value with integer type is converted to another integer type other 
+    than _Bool, if the value can be represented by the new type, it is 
+    unchanged.
+    Otherwise, if the new type is unsigned, the value is converted by repeatedly
+    adding or subtracting one more than the maximum value that can be
+    represented in the new type until the value is in the range of the new type.
+    Otherwise, the new type is signed and the value cannot be represented in it;
+    either the result is implementation-defined or an implementation-defined signal
+    is raised.
+    ```
 
 ## Spolsky: Back to Basics
 
