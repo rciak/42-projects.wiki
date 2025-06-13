@@ -22,7 +22,7 @@
   `unsigned int` is always defined. But casting an `unsigned int ui;` to an
   `int` is guaranteed to work only if the `ui <= INT_MAX` holds true, cf.
   also the details below.  
-  (*Remark*: This is noticed during the ft_printf project)
+  (*Remark*: This was noticed during the ft_printf project)
 
 ## A very good article
 
