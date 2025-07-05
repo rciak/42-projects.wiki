@@ -13,8 +13,12 @@ If not stated elsewhere the abbreviations where checked with wikipedia
 * **UFW**: uncomplicated firewall
 * **apt**: advanced package tool
   * **dpkg**: Debian 
-* **sudo**: substitute user do (substitute user -> to root and then do ..)
+* **sudo**: substitute user, do (substitute user -> to root and then do ..)
 * **TTY**: Tele Typewriter
+* **wall**: write to all
+* **LVM**: Logical Volume Manager
+* **IP**: Internet Protocol
+* **MAC-address**: Media-Access-Control-address
 
 1. **UFW** *uncomplicated firewall* allthough it is technically
   speaking not a firewall but just a convenient configuration tool for it,
@@ -33,12 +37,22 @@ importance for the project.
 2. (l) What does the prefix `vg` like in `..vg-root` stand for?
 3. (l) Is the graphical `aptitude` just a kind of graphical frontend to
   commandline `apt`, cf. [Wikipedia: dpkg][wiki_dpkg]?
-4. (p.6) What is
+4. *p.6*  
+   What is
 
-* SELinux
-* AppArmor
+    * SELinux
+    * AppArmor
 
-5. What is `TTY` mode
+5. What is `TTY` mode?
+6. *p.8* (l)
+   What is ment by "banner"?
+7. What exactly does the *architecture* of a system mean?
+8. What exaclty does *kernel* mean?
+9. (l) How is the relation between *physical* and *virtual processors*?
+10. (l) Why does **RAM** - *random-access memory* uses the word "random"?
+11. (l) Why is the name part "Manager" in LVM "leicht irreführend"?
+12. What is **IPv4**?
+13. What is **MAC**?
 
 ## Other questions
 
