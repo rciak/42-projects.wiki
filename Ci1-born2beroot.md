@@ -19,11 +19,13 @@ If not stated elsewhere the abbreviations where checked with wikipedia
 * **LVM**: Logical Volume Manager
 * **IP**: Internet Protocol
 * **MAC-address**: Media-Access-Control-address
+* **lighttpd**: Portmanteau created by from *light* and *httpd*
+
+## Notes - miscellaneous
 
 1. **UFW** *uncomplicated firewall* allthough it is technically
   speaking not a firewall but just a convenient configuration tool for it,
   cf. [Wikipedia:UFW][wiki_ufw].
-
 
 # Collection of questions
 
@@ -53,6 +55,13 @@ importance for the project.
 11. (l) Why is the name part "Manager" in LVM "leicht irreführend"?
 12. What is **IPv4**?
 13. What is **MAC**?
+14. (Bonus) What is
+
+    * lighttpd
+        * httpd
+    * MariaDB
+
+15. (Bonus) What is meant by `service`?
 
 ## Other questions
 
