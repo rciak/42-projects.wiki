@@ -70,7 +70,24 @@ importance for the project.
   die Ausführung von Programmen zu steuern,
   ist über sudo eine unbedachte Ausweitung von Rechten möglich." ?!
 
+# Collection of relevant seeming information:
 
+## From 42-Viena Discord Chanel, Rank 01, born-to-be-root
+
+1. When I run my script, it always displays *Cpu usage* at 0%. I guess that
+  cannot be correct? I‘ve tried different versions of „top“.
+  Does anyone know how I could get it to show the correct percentage?  
+  bgebetsb (Bernhard)  
+  30/05/2024, 10:21
+  You can use **mpstat** (part of the **sysstat** package),
+  that one seems to show more realistic values.
+
+2. is it normal that script with wall on manual call prints message two
+  times?  
+  bgebetsb (Bernhard)  
+  14/05/2024, 12:48
+  If you call the script with sudo, then yes (or do sth like sudo -i to
+  switch to the root user after logging in with the regular user first)
 
 # Appendix A - Some details to commands
 
