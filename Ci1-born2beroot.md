@@ -27,6 +27,17 @@ If not stated elsewhere the abbreviations where checked with wikipedia
   speaking not a firewall but just a convenient configuration tool for it,
   cf. [Wikipedia:UFW][wiki_ufw].
 
+2. Purposes of subdirectories
+
+* `/` the root file system
+* `/boot` static files of the boot loader
+* `/home` user home directories
+* `/tmp` temporary files
+* `/usr` static data
+* `/srv` data for services provided by this system
+* `/opt` add on application software packages
+* `/usr/local` local hierarchy
+
 # Collection of questions
 
 ## When going through the subject sheet
@@ -62,6 +73,17 @@ importance for the project.
     * MariaDB
 
 15. (Bonus) What is meant by `service`?
+
+## Question arising during installation of Debian Operating Sytem
+
+1. (l) What is **enp0s3**?
+2. (l) What is **DHCP**?
+3. (l) Why is it neccesarry for Bonus part to split the disk in different
+  partitions for /home /var /tmp ?
+4. (l) What is **SCSI3** ?
+5. (l) What is **Ext4 journaling file system**?
+  And why is it chosen for the Virtual Volume mounted to /srv ?
+6. 
 
 ## Other questions
 
