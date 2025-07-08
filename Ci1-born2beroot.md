@@ -12,7 +12,7 @@ If not stated elsewhere the abbreviations where checked with wikipedia
 
 * **UFW**: uncomplicated firewall
 * **apt**: advanced package tool
-  * **dpkg**: Debian 
+  * **dpkg**: Debian package
 * **sudo**: substitute user, do (substitute user -> to root and then do ..)
 * **TTY**: Tele Typewriter
 * **wall**: write to all
@@ -20,6 +20,15 @@ If not stated elsewhere the abbreviations where checked with wikipedia
 * **IP**: Internet Protocol
 * **MAC-address**: Media-Access-Control-address
 * **lighttpd**: Portmanteau created by from *light* and *httpd*
+* **PAM**: *Pluggable Authentication Modules*
+
+# Notes - insights
+
+* the **difok** option (in `/etc/pam.d/common-password`) is pointless for root:
+  Running `passwd` as root does not require entering the current password,
+  so that it is not available for comparison with the new password.
+  (Obviously the password should be stored not as plain text, making it
+  impossible for passwd to have it ready for comparison if not freshly entered.)
 
 ## Notes - miscellaneous
 
@@ -74,7 +83,7 @@ importance for the project.
 
 15. (Bonus) What is meant by `service`?
 
-## Question arising during installation of Debian Operating Sytem
+## Questions arising during setup of Debian Operating Sytem and Co.
 
 1. (l) What is **enp0s3**?
 2. (l) What is **DHCP**?
@@ -83,7 +92,20 @@ importance for the project.
 4. (l) What is **SCSI3** ?
 5. (l) What is **Ext4 journaling file system**?
   And why is it chosen for the Virtual Volume mounted to /srv ?
-6. 
+6. Is there a difference between `SSH Server` and `sshd`?
+7. How to ensure that a password policy rule is applied to all users
+  except for root?
+
+### Answers to questions arising during setup of Debian Operating Sytem and Co.
+
+1. None (not yet?!)
+2. None (not yet?!)
+3. None (not yet?!)
+4. None (not yet?!)
+5. None (not yet?!)
+6. None (not yet?!)
+7. Cf. Section **pam_succeed_if** in
+  [The Linux-PAM System Administrators' Guide][manual_pam]
 
 ## Other questions
 
@@ -92,7 +114,7 @@ importance for the project.
   die Ausführung von Programmen zu steuern,
   ist über sudo eine unbedachte Ausweitung von Rechten möglich." ?!
 
-# Collection of relevant seeming information:
+# Collection of relevant seeming information
 
 ## From 42-Viena Discord Chanel, Rank 01, born-to-be-root
 
@@ -117,6 +139,13 @@ importance for the project.
 
 * [UFW][wiki_ufw]
 
+The following links were used above this Section:
+
+* [Wikipedia:sudo][wiki_sudo]
+* [Wikipedia: dpkg][wiki_dpkg]
+* [The Linux-PAM System Administrators' Guide][manual_pam]
+
 [wiki_ufw]: https://de.wikipedia.org/wiki/Uncomplicated_Firewall
 [wiki_sudo]: https://de.wikipedia.org/wiki/Sudo
 [wiki_dpkg]: https://en.wikipedia.org/wiki/Dpkg
+[manual_pam]: https://www.chiark.greenend.org.uk/doc/libpam-doc/html/Linux-PAM_SAG.html
