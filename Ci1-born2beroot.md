@@ -15,6 +15,8 @@ If not stated elsewhere the abbreviations where checked with wikipedia
   * **dpkg**: Debian package
 * **sudo**: substitute user, do (substitute user -> to root and then do ..)
 * **TTY**: Tele Typewriter
+* **PTY**: Pseudo Tele Typewriter
+* **PTS**: Pseude Terminal Slave
 * **wall**: write to all
 * **LVM**: Logical Volume Manager
 * **IP**: Internet Protocol
@@ -95,6 +97,9 @@ importance for the project.
 6. Is there a difference between `SSH Server` and `sshd`?
 7. How to ensure that a password policy rule is applied to all users
   except for root?
+  (In the case of difok : No need to do - passwd does not ask root to enter
+  the original password and can thus not compare this (plain!) password to the
+  original one.)
 
 ### Answers to questions arising during setup of Debian Operating Sytem and Co.
 
