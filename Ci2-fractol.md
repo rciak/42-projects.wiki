@@ -124,7 +124,7 @@ Needs attention during Coding!
 
 ## <a name="mlx.h"></a> Copy of the mlx.h
 
-The content of  `./usr/include/mlx.h` was the follwing on 28.04.2024:
+The content of  `/usr/include/mlx.h` was the follwing on 28.04.2024:
 
 ```
 /*
