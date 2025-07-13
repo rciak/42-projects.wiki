@@ -25,7 +25,6 @@
 
 # Notes after I evaluated fractol projects of other persons
 
-
 # APPENDIX: Notes from my first time doing fractol
 
 ## Notes after having finished project:
@@ -34,10 +33,9 @@ Cf. also [Things to consider after Project is done](#consider_afterwards)
 
 The following is taken from Free Code Camp, cf. [below](#conventional_commits).
 
+## Learning
 
-## Learning 
-
-### Resources and guides:
+### Resources and guides
 
 Worthwile to mention:
 * Unfortunately not available for Fractol: A guide in the 42-cursus [gitbook]
