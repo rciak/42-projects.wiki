@@ -1,7 +1,5 @@
 # Learnings and notes - short
 
-# j
-
 1. Writing generic code in `C` using void pointers has not only the obvious
   and important advantage of avoiding (almost) duplicated code, but also quite
   some disandvantages that I was not so much aware of, e.g.
@@ -13,21 +11,7 @@
       (when skiping the intermediate struct `t_obj`) one could
       even write only
       `node->group.starts`
-  
-1. b
-2. 
 
 # Learnings and notes - more detailed
-
-1.
-    *
-
-    *
-
-      ```math
-      e^{2\pi i} = 1
-      ```
-
-2. No additional details
 
 # Collection of open questions
