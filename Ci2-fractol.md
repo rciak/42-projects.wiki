@@ -1,12 +1,77 @@
+# ToDo List
+
+1. *Development Steps*  
+   The Substeps, cf. [Details](#plan_substeps) in the Appendix,
+   of the following main step are done
+    * [ ] STEP 1: Setting up basic mlx structure
+    * [ ] STEP 2: Create (dummy) graphics
+    * [ ] STEP 3: Parsing I (only rough checks for the time being)
+    * [ ] STEP 4: Create real graphics (non zooming yet)
+    * [ ] STEP 5: Zoom
+    * [ ] STEP 6: Translating Image
+    * [ ] STEP 7: Color Cycling
+    * [ ] STEP 8: Parsing II (with proper finer checking)
+3. *Coding: Providing Infrastructure*
+    * [ ] Headerfile
+        * [ ] #include "mlx.h"
+    * [ ] Makefile
+        * [X] Include libft building in core Makefile
+        * [ ] compile with Minilib flags `-lmlx -lXext -lX11`
+        * [ ] compile with Mathflag `-lm`
+4. *Coding: Nice to do*
+    * [ ] Implement Speedups:
+        * [ ] Block zooming in if full window show only points marked as
+              belonging to the (computationally approximated) Mandelbrodt set.
+
+5. *Checklist*
+    * [ ] Mandatory part as described in exercise pdf
+    * [ ] Before submission: Check [general submission checklist](#before_subm_checklist) in the Appendix
+    *[ ] Before submission: Check also Benjamins testing ideas on
+              https://github.com/poechlauerbe/42_tests
+6. *Prepare for evaluation*
+    * [ ] Have a look what are the advantages of Wayland over X-Window system
+
+[eval_sheet_checklist]: https://42evals.com/Cursus/fract-ol
+
+
+
+
+
 # Learnings and notes - short
 
-# 
+# Snippets by Perplexity 
 
-1. a
-2. b
+
 3. 
 
 # Learnings and notes - more detailed
+
+# By Perplexity
+
+### Please provide a summary table with respect on how many the bits in a double are used to represent the sign, the mantissa, the exponent; provide information regarding precision and range both with respect to base 2 and 10, please.
+
+Here’s a comprehensive summary table for IEEE 754 double-precision (64-bit) floating-point numbers:
+
+
+| Component | Bits Used | Description | Precision (Approx.) | Range (Base 2) | Range (Base 10) |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| Sign | 1 | Indicates positive or negative | – | – | – |
+| Exponent | 11 | Encodes the exponent (biased) | – | Exponent: −1022 to +1023 | ~$2.225 \times 10^{-308}$ to $1.798 \times 10^{308}$ |
+| Mantissa (Fraction) | 52 | Fractional part of the number | ~15–17 decimal digits | 53 bits (including implicit leading bit) | ~15–17 significant decimal digits |
+| **Total** | **64** |  |  |  |  |
+
+#### Details:
+
+- **Precision**: Mantissa enables approximately 15–17 decimal digits of precision.
+    - In binary: 53 bits (52 explicit, 1 implicit leading bit for normalized numbers).
+- **Exponent Range**: Biased exponent encodes exponents from −1022 to +1023.
+    - Smallest positive normal value: $2^{-1022}$
+    - Largest finite value: $(2 - 2^{-52}) \times 2^{1023}$
+- **Decimal Range**: Smallest normal ≈ $2.225 \times 10^{-308}$; Largest finite ≈ $1.798 \times 10^{308}$.
+- **Sign Bit**: 0 for positive, 1 for negative.
+
+This structure is what allows `double` precision floating-point numbers to cover such a broad range with high precision for scientific and mathematical applications.
+
 
 1.
     *
@@ -22,10 +87,132 @@
 # Collection of open questions
 
 1. What is the meaning of the `p` in the compiler options `-pg`?
+2. What exactly happens in floats?
+    * What is exactly precission and what has it likely to do with approximation
+      estimations?
 
 # Notes after I evaluated fractol projects of other persons
 
-# APPENDIX: Notes from my first time doing fractol
+# <a name="plan_substeps"></a> Plan: Steps and Substeps
+
+**Caution: This is / will be work on progress ;-)**
+
+## STEP 1: Setting up basic mlx structure
+
+### 1.1 Create closable window
+
+1. Program opens a window
+2. Clicking on the X closes the window
+3. Pressing ESC also closes the window
+
+### 1.2 Create two closable windows
+
+1. Program opens a window
+2. Pressing ESC closes both windows
+
+### 1.3 Separate event handler and fractal calulation / drawing
+
+1. Do a simple (printing based) proof of concept:
+   Event handler register variables and the loop hook function reacts on their
+   change.
+2. Do such a separation of event handlers and (dummy) graphics.
+
+
+### Defone
+
+* 1.1. works without segfaulting and with valgrind being content
+* 1.2. works without segfaulting and with valgrind being content
+* 
+
+## STEP 2: Create (dummy) graphics
+
+1. Create display / image 
+2. Make it have different rgb colors
+3. put it to window
+
+### Defone
+
+* Green shows up
+* No segfaults and valgrind is content
+
+## STEP 3: Parsing
+
+1. argc >=2 ?
+2. argv[1] $\in$ \{ "mandelbrot", "julia", "m7" \}  ?
+3. Ensure:
+    * "mandelbrot" -> argc == 2
+    * "julia"      -> argc == 4  
+          && re und im are float variables
+    * "m7" -> argc == 2
+4. Read in floats if need
+5. Call dummy fractal functions
+
+### Defone
+
+* All of the following are *working*
+  * dummy function for julia prints also Real and 
+    Imaginary Part of the complex number c.
+  * Correct input calls the correct fractal,
+    * ./fractol mandelbrot
+    * ./fractol "mandelbrot"
+    * ./fractol m7
+    * ./fractol "m7"
+    * ./fractol julia 1 2
+    * ./fractol "julia" 1 2
+    * ./fractol julia -2 3
+    * ./fractol julia 0 0  
+      Optical inspection--> is it a circle?!
+
+* Similar as before but with floats  
+* *Error* is given by the following testcases:
+  * ./fractol
+  * ./fractol ""
+  * ./fractol julia "" 1
+        ("" should not be interpretated as 0)
+  * ./fractol "julia 1 2"
+  * ./fractol "julia " 1 2
+* *Error* happens in case like before but with floats
+
+## STEP 4: Create real graphics (non zooming yet)
+
+*To be formulated more precise when arriving at this step*
+**Some related questions:**
+
+* How to setup rendering as generic as possible?
+
+## STEP 5: Zoom
+
+1. Zentral point zoom
+2. Mouse point zoom
+
+## STEP 6: Translating Image
+
+1. The arrow keys make the image move...
+
+## STEP 7: Color Cycling
+
+* Choose Palette size
+* Make Simple Pallete for testing
+* Create beautiful pallete
+  (or add rule "restore beautiful old colors" in **m**akefile ...)
+
+## Optional: STEP 8: Performance optimization
+*
+
+
+##   Testcases
+
+* Does Program break when zoom reaches min resolution limit?
+* Does Program break when zoom approaches the maximum possible?
+
+
+
+
+
+
+
+
+# APPENDIX: Notes from my first time doing fractol - What has not been put above
 
 ## Notes after having finished project:
 
@@ -77,44 +264,6 @@ Needs attention during Coding!
 * *Don’t use* mlx_pixel_put  
   --> use `mlx_put_image_to_window` instead., cf. [Gaudin](#hint_leo_gaudin).
 
-## ToDo List
-
-1. *Learning*
-
-    * [X] (Well this time not so much needed...)
-
-2. Outlining / Doing *Development Steps*  
-   The Substeps, cf. [Details](#plan_substeps) in the Appendix,
-   of the following main step are done
-    * [ ] STEP 1: Create closable window
-    * [ ] STEP 2: Create (dummy) graphics
-    * [ ] STEP 3: Parsing (without only rough checks)
-    * [ ] STEP 4: Create real graphics (non zooming yet)
-    * [ ] STEP 5: Zoom
-    * [ ] STEP 6: Translating Image
-    * [ ] STEP 7: Color Cycling
-    * [ ] STEP 8: Parsing (with proper finer checking)
-3. *Coding: Providing Infrastructure*
-    * [ ] Headerfile
-        * [ ] #include "mlx.h"
-    * [ ] Makefile
-        * [X] Include libft building in core Makefile
-        * [ ] compile with Minilib flags `-lmlx -lXext -lX11`
-        * [ ] compile with Mathflag `-lm`
-4. *Coding: Nice to do*
-    * [ ] Implement Speedups:
-        * [ ] Block zooming in if full window show only points marked as
-              belonging to the (computationally approximated) Mandelbrodt set.
-
-5. *Checklist*
-    * [ ] Mandatory part as described in exercise pdf
-    * [ ] Before submission: Check [general submission checklist](#before_subm_checklist) in the Appendix
-    *[ ] Before submission: Check also Benjamins testing ideas on
-              https://github.com/poechlauerbe/42_tests
-6. *Prepare for evaluation*
-    * [ ] Have a look what are the advantages of Wayland over X-Window system
-
-[eval_sheet_checklist]: https://42evals.com/Cursus/fract-ol
 
 ### Notes / Annotations
 
@@ -168,7 +317,7 @@ void	*mlx_init();
 
 /*
 ** Basic actions
-*/
+*/	
 
 void	*mlx_new_window(void *mlx_ptr, int size_x, int size_y, char *title);
 /*
