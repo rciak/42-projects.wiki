@@ -39,8 +39,27 @@
 
 # Learnings and notes - short
 
-# Snippets by Perplexity 
+* `-pg ` Compile flag: For **p**rofiling with **gprof**
+  (preinstalled on 42 Vienna machines).
 
+  * Sample built:
+
+    ```zsh
+    make GPROF=1 re
+    export GMON_OUT_PREFIX=fractol_profile
+    ./fractol Mandelbrot
+    gprof fractol fractol_profile.3007418
+    ```
+
+    Quick to Terminal version:
+
+    ```zsh
+    export GMON_OUT_PREFIX=fractol_profile; 
+    make GPROF=1 re; sleep 1; ./fractol Mandelbrot; ls -al
+    gprof fractol fractol_profile.<ID>
+    ```
+
+# Snippets by Perplexity
 
 3. 
 
