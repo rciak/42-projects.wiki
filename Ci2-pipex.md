@@ -22,3 +22,8 @@
 # Collection of open questions
 
 # Notes after I evaluated pipex projects of other persons
+
+# Collection of intersting testcases (also for minishell)
+
+* `> ""`
+  bash: : No such file or directory
