@@ -134,6 +134,13 @@ But it did not gave the values 124,125 that were manually added, cf. also
 
 # Collection of intersting testcases (also for minishell)
 
+* Check if really no Zombies are produced by putting in a sleep 30 in
+    wait__without_creating_zombies
+  and checking top or htop or something like that
+
+* `> writeprotected_file`
+  bash: outfile2.txt: Permission denied
+
 * `> ""`
   bash: : No such file or directory
 
