@@ -1,3 +1,37 @@
+# Philosophers - Collection of questions
+
+## Generall questions
+
+* What is the sense of life?
+* Is there any after all?
+
+## Project related questions
+
+The following questions about *structuring*, *algorithmic aspects* and
+*technical* aspects* come to mind.
+
+### Structuring
+
+1. In which way should the information from the command line
+
+    * `number_of_philosophers`
+    * `time_to_die time_to_eat`
+    * `time_to_sleep`
+    * `[number_of_times_each_philosopher_must_eat]`
+
+    be stored / handled?
+    which treads need that information?
+
+### Algorithmic aspects
+
+2. How to ensure the survival of as much philosophers as possible?
+
+### 3. Technical aspects
+
+3. How to clock time precise (enough) with the allowed functions?
+4. Can Mutexes be used in printing to use the more convenient
+  `printf` instead of `malloc` and `write`?
+
 # Learnings and notes - short
 
 1. Threads share some parts of memory:
