@@ -33,6 +33,12 @@ The following questions about *structuring*, *algorithmic aspects* and
 4. Can Mutexes be used in printing to use the more convenient
   `printf` instead of `malloc` and `write`?
 
+### 4. Clarification
+
+5. Is it allowed that the eating, sleeping and thinking phases have duration 0 /
+  are skipped?
+
+
 # Learnings and notes - short
 
 1. Threads share some parts of memory:
