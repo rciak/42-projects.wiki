@@ -32,12 +32,14 @@ The following questions about *structuring*, *algorithmic aspects* and
 3. How to clock time precise (enough) with the allowed functions?
 4. Can Mutexes be used in printing to use the more convenient
   `printf` instead of `malloc` and `write`?
+5. How to best ensure that (in particular if `time_to_sleep == 0`)
+   philosopher who just have finished eating is not grabbing the fork
+   immeadiately again?
 
 ### 4. Clarification
 
-5. Is it allowed that the eating, sleeping and thinking phases have duration 0 /
+6. Is it allowed that the eating, sleeping and thinking phases have duration 0 /
   are skipped?
-
 
 # Learnings and notes - short
 
@@ -54,6 +56,10 @@ The following questions about *structuring*, *algorithmic aspects* and
 3. If there are threads besides the main thread those need to be joined
    (or detached).
 
+4. Though casting an integer `j` to a void pointer `void *j_ptr = (void *) j;`
+   is provided by many compilers, it is no guranteed by the standard, cf.
+   Kerrisk, *The Linux Programming Interface*, Section 29.3, p. 622
+
 # Learnings and notes - more detailed
 
 1. 
@@ -67,15 +73,46 @@ The following questions about *structuring*, *algorithmic aspects* and
 
 2. No additional details
 
+# 📚 References
 
-
-### 📚 References
-
-* **Threads and Mutexes:** 
+* **Threads and Mutexes:**
   cf. Kerrisk, *The Linux Programming Interface*, Chapter 29, 30
 
-# Collection of open questions
+* **A good think yourself guide:**
+  [Gibbon][gibbon]
 
-# Notes after I evaluated philosophers projects of other persons
+# Appendix
 
-# Appendix: Unsorted notes
+## A Unsorted notes
+
+## B Notes after I evaluated philosophers projects of other persons
+
+## C Collection of open questions
+
+### From Gibbon's Webpage
+
+Stuff from the webpage of [Gibbon][gibbon] where I lack good understanding;
+if time allows after the project is evaluated the following would be interesting
+to deal (deeper) with:
+
+* [ ] *Context Switching*: How the system alternates between different threads
+* [ ] *Thread States*: Running, ready, blocked, and how transitions occur
+* [ ] What is a *semaphore*?
+  * [ ] What is the difference between a mutex and a semaphore?
+  * [ ] and when would you use each?
+* [ ] **!!!** How to implement a solution guaranteeing no deadlocks will occur?
+
+And particular for time and timing related stuff, more general ...
+
+* [ ] *Timeouts*: Implementing time limits for operations
+* [ ] *Time Precision*: Understanding the granularity of time measurements
+
+... and more specific:
+
+* [ ] How would you accurately track when a philosopher last ate and determine
+      if they've died?
+* [ ] What synchronization is needed around time-related operations?
+* [ ] How would you implement a monitoring system that doesn't interfere
+      with the philosophers' activities?
+
+[gibbon]: https://www.gibbontech.com/ecole42/philosophers/index.html
